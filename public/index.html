@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Query Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🤖 AI Query Generator</h1>
+      <p>Convert natural language to SQL and NoSQL queries</p>
+    </header>
+
+    <div class="config-panel">
+      <div class="form-group">
+        <label>Query Type:</label>
+        <select id="queryType">
+          <option value="sql">SQL</option>
+          <option value="nosql">NoSQL</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Database:</label>
+        <select id="database">
+          <optgroup label="SQL Databases">
+            <option value="mysql">MySQL</option>
+            <option value="postgresql">PostgreSQL</option>
+            <option value="sqlite">SQLite</option>
+          </optgroup>
+          <optgroup label="NoSQL Databases">
+            <option value="mongodb">MongoDB</option>
+            <option value="redis">Redis</option>
+            <option value="cassandra">Cassandra</option>
+          </optgroup>
+        </select>
+      </div>
+    </div>
+
+    <div class="input-section">
+      <label for="prompt">Describe what you want to query:</label>
+      <textarea 
+        id="prompt" 
+        placeholder="Example: Get all users who registered in the last 30 days and have more than 5 orders"
+        rows="4"
+      ></textarea>
+      <button id="generateBtn" onclick="generateQuery()">Generate Query</button>
+    </div>
+
+    <div id="loading" class="loading" style="display: none;">
+      <div class="spinner"></div>
+      <p>Generating query...</p>
+    </div>
+
+    <div id="result" class="result" style="display: none;">
+      <div class="result-header">
+        <h3>Generated Query</h3>
+        <button onclick="copyQuery()" class="copy-btn">Copy</button>
+      </div>
+      <pre><code id="queryOutput"></code></pre>
+    </div>
+
+    <div class="examples">
+      <h3>Example Prompts:</h3>
+      <ul>
+        <li onclick="setPrompt(this)">Get all users who registered in the last 7 days</li>
+        <li onclick="setPrompt(this)">Find products with price greater than 100 and in stock</li>
+        <li onclick="setPrompt(this)">Count orders grouped by status</li>
+        <li onclick="setPrompt(this)">Update user email where user id is 123</li>
+        <li onclick="setPrompt(this)">Delete inactive accounts older than 1 year</li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
