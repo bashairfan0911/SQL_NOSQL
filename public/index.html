@@ -13,28 +13,29 @@
       <p>Convert natural language to SQL and NoSQL queries</p>
     </header>
 
-    <div class="config-panel">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('sql')">💾 SQL</button>
+      <button class="tab-btn" onclick="switchTab('nosql')">🔥 NoSQL</button>
+    </div>
+
+    <div id="sql-panel" class="tab-panel active">
       <div class="form-group">
-        <label>Query Type:</label>
-        <select id="queryType">
-          <option value="sql">SQL</option>
-          <option value="nosql">NoSQL</option>
+        <label>SQL Database:</label>
+        <select id="sqlDatabase">
+          <option value="mysql">MySQL</option>
+          <option value="postgresql">PostgreSQL</option>
+          <option value="sqlite">SQLite</option>
         </select>
       </div>
+    </div>
 
+    <div id="nosql-panel" class="tab-panel">
       <div class="form-group">
-        <label>Database:</label>
-        <select id="database">
-          <optgroup label="SQL Databases">
-            <option value="mysql">MySQL</option>
-            <option value="postgresql">PostgreSQL</option>
-            <option value="sqlite">SQLite</option>
-          </optgroup>
-          <optgroup label="NoSQL Databases">
-            <option value="mongodb">MongoDB</option>
-            <option value="redis">Redis</option>
-            <option value="cassandra">Cassandra</option>
-          </optgroup>
+        <label>NoSQL Database:</label>
+        <select id="nosqlDatabase">
+          <option value="mongodb">MongoDB</option>
+          <option value="redis">Redis</option>
+          <option value="cassandra">Cassandra</option>
         </select>
       </div>
     </div>
@@ -56,22 +57,21 @@
 
     <div id="result" class="result" style="display: none;">
       <div class="result-header">
-        <h3>Generated Query</h3>
-        <button onclick="copyQuery()" class="copy-btn">Copy</button>
+        <h3>✨ Generated Query</h3>
+        <div class="action-buttons">
+          <button onclick="copyQuery()" class="copy-btn">📋 Copy</button>
+          <button onclick="downloadQuery()" class="download-btn">💾 Download</button>
+        </div>
       </div>
       <pre><code id="queryOutput"></code></pre>
+      
+      <div class="explanation-section">
+        <h3>📚 Explanation</h3>
+        <div id="explanationOutput" class="explanation-content"></div>
+      </div>
     </div>
 
-    <div class="examples">
-      <h3>Example Prompts:</h3>
-      <ul>
-        <li onclick="setPrompt(this)">Get all users who registered in the last 7 days</li>
-        <li onclick="setPrompt(this)">Find products with price greater than 100 and in stock</li>
-        <li onclick="setPrompt(this)">Count orders grouped by status</li>
-        <li onclick="setPrompt(this)">Update user email where user id is 123</li>
-        <li onclick="setPrompt(this)">Delete inactive accounts older than 1 year</li>
-      </ul>
-    </div>
+
   </div>
 
   <script src="app.js"></script>

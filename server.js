@@ -18,8 +18,8 @@ app.post('/api/generate', async (req, res) => {
       return res.status(400).json({ error: 'Prompt is required' });
     }
 
-    const query = await queryGenerator.generate(prompt, queryType, database);
-    res.json({ query, success: true });
+    const result = await queryGenerator.generate(prompt, queryType, database);
+    res.json({ ...result, success: true });
   } catch (error) {
     console.error('Error:', error.message);
     res.status(500).json({ error: error.message, success: false });
